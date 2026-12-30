@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading Store...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/store.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <span id="supportNote">Easy 7-day size exchange • Fast dispatch within 24 hours</span>
+  </div>
+
+  <!-- Minimal Store Header (Zero login / admin links shown to customers) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-lockup" aria-label="Store Home">
+        <span class="brand-name" id="brandName">Joh Solutions Demo Website</span>
+        <span class="brand-tagline" id="brandTagline">Single-Product Storefront Demo</span>
+      </a>
+      <div class="header-pill" id="headerStockPill">
+        <span class="status-dot"></span>
+        <span>In Stock • Ready to Ship</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Progress Indicator -->
+  <div class="stepper-wrap">
+    <div class="container">
+      <ol class="stepper" aria-label="Order Progress">
+        <li class="step-item is-active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Product &amp; Size</span>
+        </li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step-item" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Address &amp; Payment</span>
+        </li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step-item" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Confirm on WhatsApp</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Loading State -->
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <p>Loading product details...</p>
+      </div>
+
+      <!-- STEP 1: PRODUCT LANDING VIEW -->
+      <section class="product-section is-hidden" id="step1Section" aria-label="Product Showcase">
+        <div class="product-grid">
+          <!-- Left: Editorial Gallery -->
+          <div class="gallery-column">
+            <div class="main-image-frame" id="mainImageFrame">
+              <span class="product-badge" id="productBadge">Limited Edition</span>
+              <img id="mainProductImage" src="" alt="Product Photo" />
+              <button
+                type="button"
+                class="gallery-nav gallery-prev"
+                id="galleryPrevBtn"
+                aria-label="Previous photo"
+              >
+                &#8249;
+              </button>
+              <button
+                type="button"
+                class="gallery-nav gallery-next"
+                id="galleryNextBtn"
+                aria-label="Next photo"
+              >
+                &#8250;
+              </button>
+              <span class="gallery-counter" id="galleryCounter">1 / 3</span>
+            </div>
+
+            <div class="thumbnail-strip" id="thumbnailStrip" role="list" aria-label="Product Photos"></div>
+          </div>
+
+          <!-- Right: Product Info & Size Selection -->
+          <div class="details-column">
+            <div class="sku-row">
+              <span class="sku-label" id="productSku">SKU: AUR-EMR-001</span>
+              <span class="stock-chip" id="overallStockChip">In Stock</span>
+            </div>
+
+            <h1 class="product-title" id="productName">Loading...</h1>
+            <p class="product-subtitle" id="productSubtitle"></p>
+
+            <!-- Price Block -->
+            <div class="price-card">
+              <div class="price-row">
+                <span class="selling-price" id="sellingPrice">₹2,499</span>
+                <span class="mrp-price" id="mrpPrice">₹3,999</span>
+                <span class="discount-tag" id="discountTag">38% OFF</span>
+              </div>
+              <p class="tax-note" id="deliveryHint">Inclusive of all taxes • Free Delivery</p>
+            </div>
+
+            <!-- Unavailable Banner -->
+            <div class="sold-out-banner is-hidden" id="soldOutBanner">
+              <strong>Currently Sold Out</strong>
+              <p>This edition is temporarily out of stock. Please check back soon!</p>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="selector-block" id="purchaseControls">
+              <div class="selector-header">
+                <label class="selector-title">Select Size</label>
+                <span class="size-stock-status" id="selectedSizeStatus">Choose your size</span>
+              </div>
+
+              <div class="size-grid" id="sizeGrid" role="radiogroup" aria-label="Select Size"></div>
+              <p class="size-guide-note" id="sizeGuideNote"></p>
+
+              <!-- Quantity Picker -->
+              <div class="quantity-row">
+                <span class="selector-title">Quantity</span>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" id="qtyMinusBtn" aria-label="Decrease quantity">−</button>
+                  <span class="qty-value" id="qtyValue">1</span>
+                  <button type="button" class="qty-btn" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+
+              <p class="inline-error is-hidden" id="step1Error" role="alert"></p>
+
+              <!-- Next Button -->
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="goToStep2Btn">
+                <span>Next: Delivery &amp; Payment</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-grid">
+              <div class="trust-item">
+                <span class="trust-icon">💬</span>
+                <div>
+                  <strong>WhatsApp Confirmation</strong>
+                  <span>Instant order &amp; payment confirmation</span>
+                </div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">💳</span>
+                <div>
+                  <strong id="paymentMethodsBadge">COD &amp; UPI</strong>
+                  <span>Flexible payment options</span>
+                </div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">📦</span>
+                <div>
+                  <strong>Careful Dispatch</strong>
+                  <span>Quality checked before shipping</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Story & Highlights -->
+            <div class="story-card">
+              <h2 class="section-heading">About This Piece</h2>
+              <p class="product-description" id="productDescription"></p>
+              <ul class="highlights-list" id="highlightsList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: ADDRESS, DETAILS & PAYMENT METHOD -->
+      <section class="checkout-section is-hidden" id="step2Section" aria-label="Delivery and Payment Details">
+        <div class="checkout-top-bar">
+          <button type="button" class="btn-back" id="backToStep1Btn">
+            ← Back to Product
+          </button>
+          <span class="checkout-secure-note">Order details are sent directly to WhatsApp</span>
+        </div>
+
+        <div class="checkout-grid">
+          <!-- Left: Form -->
+          <div class="checkout-form-card">
+            <h2 class="checkout-heading">Delivery Address &amp; Details</h2>
+            <p class="checkout-subheading">
+              Fill in your shipping details and choose your preferred payment method.
+            </p>
+
+            <form id="checkoutForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="custName">Full Name <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="custName"
+                    name="name"
+                    placeholder="e.g. Ananya Menon"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="custPhone">Mobile / WhatsApp Number <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="custPhone"
+                    name="phone"
+                    placeholder="e.g. 9876543210"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="custAddress">House / Flat No., Street Address <span class="req">*</span></label>
+                  <textarea
+                    id="custAddress"
+                    name="address"
+                    rows="2"
+                    placeholder="House Name / Flat No., Street, Area"
+                    autocomplete="street-address"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="custLandmark">Landmark <span class="opt">(Optional)</span></label>
+                  <input
+                    type="text"
+                    id="custLandmark"
+                    name="landmark"
+                    placeholder="Near bus stand, temple, junction, etc."
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="custCity">City / District <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="custCity"
+                    name="city"
+                    placeholder="e.g. Kochi"
+                    autocomplete="address-level2"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="custState">State <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="custState"
+                    name="state"
+                    placeholder="e.g. Kerala"
+                    autocomplete="address-level1"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="custPincode">Pincode <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="custPincode"
+                    name="pincode"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="e.g. 682001"
+                    autocomplete="postal-code"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="custNotes">Delivery Note <span class="opt">(Optional)</span></label>
+                  <input
+                    type="text"
+                    id="custNotes"
+                    name="notes"
+                    placeholder="Preferred delivery time or message"
+                  />
+                </div>
+              </div>
+
+              <!-- Payment Method Selection -->
+              <div class="payment-section">
+                <h3 class="payment-heading">Select Payment Method</h3>
+                <div class="payment-options" id="paymentOptions">
+                  <label class="payment-card" id="codOptionCard">
+                    <input type="radio" name="paymentMethod" value="COD" checked />
+                    <div class="payment-card-body">
+                      <div class="payment-card-top">
+                        <span class="payment-icon">💵</span>
+                        <span class="payment-title">Cash on Delivery (COD)</span>
+                        <span class="payment-fee-badge" id="codFeeBadge">Free</span>
+                      </div>
+                      <p class="payment-desc">
+                        Pay in cash when your parcel arrives. Order confirmation happens on WhatsApp.
+                      </p>
+                    </div>
+                  </label>
+
+                  <label class="payment-card" id="upiOptionCard">
+                    <input type="radio" name="paymentMethod" value="UPI" />
+                    <div class="payment-card-body">
+                      <div class="payment-card-top">
+                        <span class="payment-icon">📱</span>
+                        <span class="payment-title">UPI Payment</span>
+                        <span class="payment-fee-badge">GPay / PhonePe / Paytm</span>
+                      </div>
+                      <p class="payment-desc" id="upiOptionDesc">
+                        Confirm amount and UPI payment directly with us on WhatsApp.
+                      </p>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- UPI Info Callout (Shown when UPI selected) -->
+                <div class="upi-callout is-hidden" id="upiCallout">
+                  <div class="upi-callout-row">
+                    <span>Store UPI ID:</span>
+                    <strong id="upiIdDisplay">aureliastudio@upi</strong>
+                  </div>
+                  <p id="upiNoteDisplay">
+                    Click below to send your order details to WhatsApp — we will confirm the total amount and payment directly there.
+                  </p>
+                </div>
+              </div>
+
+              <p class="inline-error is-hidden" id="step2Error" role="alert"></p>
+
+              <button type="submit" class="btn btn-whatsapp btn-lg btn-block" id="submitOrderBtn">
+                <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.71-.17 1.39z"
+                  />
+                </svg>
+                <span>Confirm Order on WhatsApp</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Sticky Order Summary -->
+          <aside class="summary-card" aria-label="Order Summary">
+            <h3 class="summary-heading">Order Summary</h3>
+            <div class="summary-product">
+              <img id="summaryThumb" src="" alt="Selected Product" />
+              <div>
+                <h4 id="summaryProductName">Product</h4>
+                <p id="summaryVariant">Size: M • Qty: 1</p>
+              </div>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Item Subtotal</span>
+                <span id="summarySubtotal">₹2,499</span>
+              </div>
+              <div class="summary-line">
+                <span>Delivery</span>
+                <span id="summaryDelivery">FREE</span>
+              </div>
+              <div class="summary-line is-hidden" id="summaryCodRow">
+                <span>COD Handling</span>
+                <span id="summaryCodCharge">₹0</span>
+              </div>
+              <div class="summary-line">
+                <span>Payment Mode</span>
+                <span id="summaryPaymentLabel">Cash on Delivery</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-line summary-total">
+                <span>Total Payable</span>
+                <strong id="summaryTotal">₹2,499</strong>
+              </div>
+            </div>
+
+            <div class="summary-note-box">
+              Your complete order details (product, size, address &amp; payment choice) will open in WhatsApp for instant confirmation.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- STEP 3: WHATSAPP CONFIRMATION VIEW -->
+      <section class="confirmation-section is-hidden" id="step3Section" aria-label="Order Ready on WhatsApp">
+        <div class="confirmation-card">
+          <div class="confirm-icon">✓</div>
+          <span class="confirm-order-id" id="confirmOrderId">ORD-000000</span>
+          <h2 class="confirm-heading">Almost Done! Confirm on WhatsApp</h2>
+          <p class="confirm-desc">
+            Your order summary has been prepared. Tap the button below to open WhatsApp and confirm your order &amp; payment with us.
+          </p>
+
+          <div class="confirm-details-box" id="confirmSummaryBox"></div>
+
+          <div class="confirm-actions">
+            <a
+              id="openWhatsappLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-lg"
+            >
+              Open WhatsApp &amp; Send Order →
+            </a>
+            <button type="button" class="btn btn-outline" id="copyOrderBtn">
+              Copy Order Message
+            </button>
+          </div>
+
+          <button type="button" class="btn-link" id="newOrderBtn">
+            ← Return to Product Page
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Simple Minimal Footer (NO admin link!) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footerYear"></span> <span id="footerBrand">Joh Solutions Demo Website</span>. All rights reserved.</p>
+      <p class="footer-note">Direct WhatsApp Order Confirmation</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Product Photos -->
+  <div class="lightbox is-hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Enlarged product photo">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close">&times;</button>
+    <img id="lightboxImage" src="" alt="Enlarged product view" />
+  </div>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>

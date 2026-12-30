@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- LOGIN VIEW -->
+  <section class="login-screen is-hidden" id="loginScreen">
+    <div class="login-card">
+      <div class="login-badge">Private Admin Access</div>
+      <h1>Store Admin Login</h1>
+      <p class="login-sub">
+        Sign in with your unique Admin ID and Password to manage product photos, stock, pricing, and orders.
+      </p>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="loginAdminId">Admin ID</label>
+          <input
+            type="text"
+            id="loginAdminId"
+            name="adminId"
+            placeholder="Enter your Admin ID"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="Enter your Password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <p class="error-msg is-hidden" id="loginError" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="dashboard-shell is-hidden" id="dashboardShell">
+    <header class="admin-topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-title">Store Admin</span>
+          <span class="admin-id-pill" id="activeAdminIdPill">ID: -</span>
+        </div>
+        <div class="topbar-right">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            View Live Storefront ↗
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- KPI Row -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Stock Available</span>
+          <strong class="kpi-value" id="kpiTotalStock">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Selling Price</span>
+          <strong class="kpi-value" id="kpiPrice">₹0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Logged Orders</span>
+          <strong class="kpi-value" id="kpiOrders">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">WhatsApp Number</span>
+          <strong class="kpi-value kpi-sm" id="kpiWhatsapp">-</strong>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="productTab">
+          Photos &amp; Product
+        </button>
+        <button type="button" class="tab-btn" data-tab="stockTab">
+          Sizes &amp; Stock
+        </button>
+        <button type="button" class="tab-btn" data-tab="settingsTab">
+          WhatsApp &amp; Payment
+        </button>
+        <button type="button" class="tab-btn" data-tab="ordersTab">
+          Orders <span class="count-badge" id="ordersCountBadge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="accountTab">
+          Admin ID &amp; Security
+        </button>
+      </nav>
+
+      <!-- TAB 1: PHOTOS & PRODUCT DETAILS -->
+      <section class="tab-panel" id="productTab">
+        <!-- Photo Manager Card -->
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Product Photos</h2>
+              <p>Upload photos directly from your computer or phone. The first image is shown as the main cover.</p>
+            </div>
+            <label class="btn btn-primary" for="photoUploadInput">
+              + Upload Photo
+              <input
+                type="file"
+                id="photoUploadInput"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                multiple
+                hidden
+              />
+            </label>
+          </div>
+
+          <div class="url-add-row">
+            <input
+              type="url"
+              id="photoUrlInput"
+              placeholder="Or paste an external image URL (https://...)"
+            />
+            <button type="button" class="btn btn-outline" id="addPhotoUrlBtn">
+              Add URL
+            </button>
+          </div>
+
+          <div class="photo-grid" id="adminPhotoGrid"></div>
+        </div>
+
+        <!-- Product Info Form Card -->
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Product Details &amp; Pricing</h2>
+              <p>Edit product title, pricing, description, and highlights shown on the landing page.</p>
+            </div>
+            <label class="switch-label">
+              <input type="checkbox" id="prodIsActive" />
+              <span>Product Live / Available</span>
+            </label>
+          </div>
+
+          <form id="productForm">
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="prodName">Product Name</label>
+                <input type="text" id="prodName" required />
+              </div>
+
+              <div class="field field-full">
+                <label for="prodSubtitle">Short Subtitle</label>
+                <input type="text" id="prodSubtitle" />
+              </div>
+
+              <div class="field">
+                <label for="prodBadge">Badge Text (e.g. Festive Bestseller)</label>
+                <input type="text" id="prodBadge" />
+              </div>
+
+              <div class="field">
+                <label for="prodSku">SKU / Product Code</label>
+                <input type="text" id="prodSku" />
+              </div>
+
+              <div class="field">
+                <label for="prodPrice">Selling Price</label>
+                <input type="number" id="prodPrice" min="1" step="1" required />
+              </div>
+
+              <div class="field">
+                <label for="prodMrp">Original MRP (Strike-through price, optional)</label>
+                <input type="number" id="prodMrp" min="0" step="1" />
+              </div>
+
+              <div class="field field-full">
+                <label for="prodDescription">Full Description</label>
+                <textarea id="prodDescription" rows="4"></textarea>
+              </div>
+
+              <div class="field field-full">
+                <label for="prodHighlights">Highlights (One bullet point per line)</label>
+                <textarea id="prodHighlights" rows="4"></textarea>
+              </div>
+
+              <div class="field field-full">
+                <label for="prodSizeGuide">Size Guide Note</label>
+                <input type="text" id="prodSizeGuide" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Save Product Details
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: SIZES & STOCK -->
+      <section class="tab-panel is-hidden" id="stockTab">
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Size &amp; Stock Inventory</h2>
+              <p>Set stock quantities per size. Setting stock to 0 marks that size as "Sold Out" automatically.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="addSizeRowBtn">
+              + Add Size
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="stock-table">
+              <thead>
+                <tr>
+                  <th>Size Label</th>
+                  <th>Fit / Chest Note</th>
+                  <th>Stock Quantity</th>
+                  <th>Status</th>
+                  <th>Remove</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="saveStockBtn">
+              Save Stock Changes
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: WHATSAPP & PAYMENT SETTINGS -->
+      <section class="tab-panel is-hidden" id="settingsTab">
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Store, WhatsApp &amp; Payment Settings</h2>
+              <p>Configure where orders are sent on WhatsApp and which payment options customers can pick.</p>
+            </div>
+          </div>
+
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="setBrandName">Store / Brand Name</label>
+                <input type="text" id="setBrandName" required />
+              </div>
+
+              <div class="field">
+                <label for="setTagline">Store Tagline</label>
+                <input type="text" id="setTagline" />
+              </div>
+
+              <div class="field">
+                <label for="setWhatsappNumber">WhatsApp Number (Country code + number, digits only)</label>
+                <input
+                  type="text"
+                  id="setWhatsappNumber"
+                  placeholder="e.g. 919876543210"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="setCurrency">Currency Symbol</label>
+                <input type="text" id="setCurrency" maxlength="5" placeholder="₹" />
+              </div>
+
+              <div class="field field-full">
+                <label for="setWhatsappGreeting">WhatsApp Order Greeting Line</label>
+                <input type="text" id="setWhatsappGreeting" />
+              </div>
+
+              <div class="field field-full">
+                <label for="setSupportNote">Top Announcement Bar Text</label>
+                <input type="text" id="setSupportNote" />
+              </div>
+
+              <div class="field">
+                <label for="setDeliveryCharge">Delivery Charge (0 = Free Delivery)</label>
+                <input type="number" id="setDeliveryCharge" min="0" step="1" />
+              </div>
+
+              <div class="field">
+                <label for="setCodCharge">Extra COD Handling Fee (0 = Free)</label>
+                <input type="number" id="setCodCharge" min="0" step="1" />
+              </div>
+
+              <div class="field field-full toggles-row">
+                <label class="switch-label">
+                  <input type="checkbox" id="setCodEnabled" />
+                  <span>Enable Cash on Delivery (COD)</span>
+                </label>
+
+                <label class="switch-label">
+                  <input type="checkbox" id="setUpiEnabled" />
+                  <span>Enable UPI Payment Option</span>
+                </label>
+
+                <label class="switch-label">
+                  <input type="checkbox" id="setAutoReduceStock" />
+                  <span>Auto-reduce stock when customer submits WhatsApp order</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="setUpiId">Store UPI ID (Shown when customer picks UPI)</label>
+                <input type="text" id="setUpiId" placeholder="yourname@upi" />
+              </div>
+
+              <div class="field">
+                <label for="setUpiNote">UPI Confirmation Note</label>
+                <input type="text" id="setUpiNote" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Save Store Settings
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: ORDERS LOG -->
+      <section class="tab-panel is-hidden" id="ordersTab">
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Customer Orders Log</h2>
+              <p>Orders submitted through the checkout page. Changing status to Cancelled automatically restores stock.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="refreshOrdersBtn">
+              Refresh
+            </button>
+          </div>
+
+          <div id="ordersContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ADMIN ID & SECURITY -->
+      <section class="tab-panel is-hidden" id="accountTab">
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>Unique Admin Login Credentials</h2>
+              <p>Update your personal Admin ID or Password. Changes are saved directly to your server's <code>.env</code> file.</p>
+            </div>
+          </div>
+
+          <div class="info-banner">
+            <div><strong>Hidden Admin URL:</strong> <code id="adminPathDisplay">/admin</code></div>
+            <div><strong>Current Admin ID:</strong> <code id="currentAdminIdDisplay">-</code></div>
+          </div>
+
+          <form id="credentialsForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="credNewAdminId">Admin ID</label>
+                <input type="text" id="credNewAdminId" required minlength="3" />
+              </div>
+
+              <div class="field">
+                <label for="credCurrentPassword">Current Password (Required)</label>
+                <input type="password" id="credCurrentPassword" required />
+              </div>
+
+              <div class="field field-full">
+                <label for="credNewPassword">New Password (Leave blank to keep existing password)</label>
+                <input type="password" id="credNewPassword" minlength="6" placeholder="Minimum 6 characters" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Update Admin ID &amp; Password
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
