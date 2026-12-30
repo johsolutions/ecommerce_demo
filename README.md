@@ -24,7 +24,7 @@ Open a new empty folder in **Antigravity**, paste the prompt from [`MASTER_PROMP
 ## Option 2: Manual Local Run (2 Commands)
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL> my-whatsapp-store
+git clone https://github.com/johsolutions/ecommerce_demo.git my-whatsapp-store
 cd my-whatsapp-store
 node server.js
 ```

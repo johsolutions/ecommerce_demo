@@ -7,7 +7,7 @@ Share the **Recommended Prompt** below with anyone. When they open a fresh folde
 4. Start and verify both the login-free Storefront (`/`) and Hidden Admin Panel locally
 5. Initialize a clean Git repo and **push their store to their own GitHub repository** (with `.env` safely ignored)
 
-> **Before sharing:** Replace `<YOUR_GITHUB_REPO_URL>` below with your live GitHub repository HTTPS URL (for example: `https://github.com/yourusername/single-product-whatsapp-store.git`).
+> **Ready to Share:** Copy the prompt block below and share it with anyone — it points directly to `https://github.com/johsolutions/ecommerce_demo.git`.
 
 ---
 
@@ -17,7 +17,7 @@ Share the **Recommended Prompt** below with anyone. When they open a fresh folde
 Set up my own **Single-Product WhatsApp E-Commerce Store + Hidden Admin Dashboard** from the GitHub template below, customize it for my brand, verify it locally, and push my finished store to **my own GitHub repository** following the exact steps below.
 
 ### MY CONFIGURATION (Edit now or leave as `ASK_ME` and ask me cleanly)
-- Template GitHub Repo URL: `<YOUR_GITHUB_REPO_URL>`
+- Template GitHub Repo URL: `https://github.com/johsolutions/ecommerce_demo.git`
 - Store Brand Name: `ASK_ME`
 - Store Tagline: `ASK_ME` (or keep default)
 - Seller WhatsApp Number (country code + digits only, no `+`, e.g. `919876543210`): `ASK_ME`
