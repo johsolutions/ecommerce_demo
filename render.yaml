@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: single-product-whatsapp-store
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_ID
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_PATH
+        value: /admin
+      - key: SESSION_SECRET
+        generateValue: true

@@ -6,18 +6,19 @@ A fast, zero-dependency **Single-Product E-Commerce Landing Page** built with pu
 - **3-Step Guided WhatsApp Checkout** — Product & Size → Delivery Address & Payment (COD / UPI) → Instant pre-filled WhatsApp Order Confirmation (`wa.me`).
 - **Hidden Admin Dashboard (`/admin` or custom secret path)** — Upload product photos, edit prices/details, manage per-size stock, toggle COD/UPI, track orders, and update admin credentials.
 - **Auto-Unique Security on First Run** — Starting `node server.js` without a `.env` file automatically generates a unique `ADMIN_ID`, strong `ADMIN_PASSWORD`, and `SESSION_SECRET` saved locally to `.env`.
-- **Zero External Dependencies** — No `npm install` needed. Requires only Node.js `>= 18`.
+- **Zero External Dependencies & Ready to Host** — No `npm install` needed (`Node.js >= 18`), includes `/health` endpoint and `render.yaml` for free live hosting.
 
 ---
 
-## Option 1: Fastest Setup with Antigravity (Recommended)
+## Option 1: Fastest End-to-End Setup with Antigravity (Recommended)
 
-Open a new empty folder in **Antigravity**, paste the prompt from [`MASTER_PROMPT.md`](./MASTER_PROMPT.md), and Antigravity will automatically:
+Open a new empty folder in **Antigravity**, paste the prompt from [`MASTER_PROMPT.md`](./MASTER_PROMPT.md), and Antigravity will guide you step-by-step to:
 1. Clone this repository and detach it into your own fresh project
 2. Generate your unique private Admin ID & Password in `.env`
 3. Customize your Store Brand Name, WhatsApp Number, and UPI ID
 4. Start & verify your storefront and hidden admin panel locally
 5. Initialize Git and push your customized store to **your own GitHub repository**
+6. Host your store **live online with HTTPS** on Render (Free) or Railway
 
 ---
 
@@ -59,4 +60,33 @@ git remote add origin https://github.com/<your-username>/<your-new-repo>.git
 git push -u origin main
 ```
 
-> **Security Note:** `.env`, `data/store.json`, and `data/orders.json` are already listed in `.gitignore`, so your private admin password and customer orders are **never** pushed to GitHub. When deploying to a host (Render, Railway, VPS, etc.), set `ADMIN_ID`, `ADMIN_PASSWORD`, `ADMIN_PATH`, and `SESSION_SECRET` in the host's Environment Variables.
+---
+
+## Host Live Online (Free HTTPS Hosting)
+
+### Option A — Render (Free Tier, No Credit Card Needed)
+This repository includes a ready-to-use [`render.yaml`](./render.yaml) Blueprint:
+
+1. Push your customized store to your GitHub repository (steps above).
+2. Go to [dashboard.render.com](https://dashboard.render.com) and sign in with GitHub.
+3. Click **New + → Blueprint** (or **New + → Web Service**) and select your GitHub repo.
+   - If using **Web Service** manually:
+     - **Runtime:** `Node`
+     - **Build Command:** *(leave empty)*
+     - **Start Command:** `node server.js`
+     - **Health Check Path:** `/health`
+4. Set these **Environment Variables** (from your local `.env`):
+   - `ADMIN_ID` → your unique Admin ID
+   - `ADMIN_PASSWORD` → your strong Admin Password
+   - `ADMIN_PATH` → `/admin` (or your custom secret path)
+   - `SESSION_SECRET` → any 64-character random string *(auto-generated if using Blueprint)*
+5. Click **Apply / Create Web Service** — within ~30 seconds your store is live at `https://<your-store>.onrender.com`!
+
+> **Good to Know (Render Free Tier):** Render's free plan sleeps after 15 minutes of inactivity (~30s wake-up) and uses an ephemeral filesystem (changes saved only inside the live cloud Admin Panel reset on restart/redeploy). To make product text/photo updates permanent on the free plan, update `storage.js` / `public/uploads/` locally and `git push` (Render auto-redeploys).
+
+### Option B — Always-On Hosting with Persistent Storage (Railway / Render Disk / VPS)
+If you want **24/7 zero cold-starts** and want live Admin Panel photo uploads, stock edits, and order history to persist across restarts:
+- **Railway:** Connect your GitHub repo, add the same 4 Environment Variables, and attach a persistent volume for `/app/data` and `/app/public/uploads`.
+- **Render Paid Disk / VPS (Ubuntu + PM2 + Nginx):** Run `node server.js` with persistent storage directly on disk.
+
+> **Security Note:** `.env`, `data/store.json`, and `data/orders.json` are already listed in `.gitignore`, so your private admin password and customer orders are **never** pushed to GitHub.

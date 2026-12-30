@@ -100,18 +100,25 @@ function verifySession(req) {
   }
 }
 
-function setSessionCookie(res, token) {
+function isHttpsRequest(req) {
+  const proto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+  return proto === "https" || Boolean(req.socket && req.socket.encrypted);
+}
+
+function setSessionCookie(req, res, token) {
   const maxAge = Math.floor(SESSION_TTL_MS / 1000);
+  const secureFlag = isHttpsRequest(req) ? "; Secure" : "";
   res.setHeader(
     "Set-Cookie",
-    `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${maxAge}`
+    `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${maxAge}${secureFlag}`
   );
 }
 
-function clearSessionCookie(res) {
+function clearSessionCookie(req, res) {
+  const secureFlag = isHttpsRequest(req) ? "; Secure" : "";
   res.setHeader(
     "Set-Cookie",
-    `${SESSION_COOKIE}=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0`
+    `${SESSION_COOKIE}=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0${secureFlag}`
   );
 }
 
@@ -375,7 +382,7 @@ async function handleApi(req, res, pathname) {
     ) {
       loginAttempts.delete(ip);
       const token = signSession(config.ADMIN_ID);
-      setSessionCookie(res, token);
+      setSessionCookie(req, res, token);
       return sendJson(res, 200, {
         authenticated: true,
         adminId: config.ADMIN_ID,
@@ -387,7 +394,7 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === "/api/admin/logout" && method === "POST") {
-    clearSessionCookie(res);
+    clearSessionCookie(req, res);
     return sendJson(res, 200, { ok: true });
   }
 
@@ -592,7 +599,7 @@ async function handleApi(req, res, pathname) {
     });
 
     const newToken = signSession(config.ADMIN_ID);
-    setSessionCookie(res, newToken);
+    setSessionCookie(req, res, newToken);
 
     return sendJson(res, 200, {
       ok: true,
@@ -608,6 +615,10 @@ const server = http.createServer(async (req, res) => {
   try {
     const parsedUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
     const pathname = decodeURIComponent(parsedUrl.pathname);
+
+    if (pathname === "/health" || pathname === "/healthz") {
+      return sendJson(res, 200, { ok: true });
+    }
 
     if (pathname.startsWith("/api/")) {
       return await handleApi(req, res, pathname);
